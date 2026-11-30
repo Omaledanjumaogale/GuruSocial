@@ -290,7 +290,7 @@ img, svg, video { max-width: 100%; height: auto; }
 
 /* Brand gradient text (logo wordmark, hero accents). */
 @utility brand-gradient {
-	background: linear-gradient(100deg, #38bdf8 0%, #22d3ee 45%, #34d399 100%);
+	background: linear-gradient(100deg, #a78bfa 0%, #60a5fa 48%, #22d3ee 100%);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;

@@ -93,6 +93,38 @@
 	}
 
 	const naira = (kobo: number | undefined) => (kobo == null ? '—' : '₦' + (kobo / 100).toLocaleString('en-NG', { maximumFractionDigits: 2 }));
+
+	/**
+	 * GuruSuite: three independent applications that serve the same
+	 * social/publishing workflow. Linking here is navigation and shared
+	 * ecosystem identity — never merged accounts, subscriptions or billing.
+	 */
+	const SUITE = [
+		{
+			slug: 'gurusocial',
+			name: 'GuruSocial',
+			role: 'Publishing command center',
+			copy: 'Compose, schedule and measure across 15 platforms, run the unified inbox and hand finished campaigns to the suite.',
+			href: '/dashboard',
+			current: true
+		},
+		{
+			slug: 'linkedinpark',
+			name: 'LinkedinPark',
+			role: 'LinkedIn growth studio',
+			copy: 'Research radar, voice-locked content studio, lead engine and profile lab for LinkedIn-first programmes.',
+			href: 'https://linkedinpark.ewinproject.org',
+			current: false
+		},
+		{
+			slug: 'omieomnimarketer',
+			name: 'GuruMarketer',
+			role: 'Campaign & audience planning',
+			copy: 'Campaign strategy, channel budget splits and audience growth planning (formerly Omie OmniMarketer / ApexMarketer).',
+			href: 'https://apexmarketer.ewinproject.org',
+			current: false
+		}
+	] as const;
 </script>
 
 <PageHeader
@@ -105,6 +137,35 @@
 		{busy ? 'Working…' : 'Generate connection code'}
 	</button>
 </PageHeader>
+
+<section class="card mb-4 p-5 sm:p-6">
+	<div class="flex flex-wrap items-start justify-between gap-3">
+		<div>
+			<p class="eyebrow">GuruSuite</p>
+			<h2 class="section-title">Social, publishing &amp; media</h2>
+			<p class="prose-line mt-1 max-w-2xl">
+				These applications share an audience and a content workflow but stay independent products. Signing in through
+				E-WIN is the only shared identity; accounts, plans and payments remain separate.
+			</p>
+		</div>
+		<a class="btn btn-ghost btn-sm" href="https://ewinproject.org/ecosystem#gurusocial" target="_blank" rel="noreferrer">E-WIN directory ↗</a>
+	</div>
+	<div class="mt-4 grid gap-3 sm:grid-cols-3">
+		{#each SUITE as app}
+			<div class={'rounded-xl border p-4 ' + (app.current ? 'border-guru-500/40 bg-guru-500/[0.06]' : 'border-ink-700 bg-ink-900/60')}>
+				<div class="flex items-center justify-between gap-2">
+					<h3 class="font-display text-sm font-bold text-white">{app.name}</h3>
+					{#if app.current}<span class="chip bg-guru-500/15 text-[10px] text-guru-300">You are here</span>{/if}
+				</div>
+				<p class="mt-0.5 text-2xs uppercase tracking-widest text-slate-500">{app.role}</p>
+				<p class="mt-2 text-xs leading-relaxed text-slate-400">{app.copy}</p>
+				<a class="link mt-3 inline-block text-xs font-semibold" href={app.href} target={app.current ? undefined : '_blank'} rel={app.current ? undefined : 'noreferrer'}>
+					{app.current ? 'Open the command center' : 'Open ' + app.name} {app.current ? '→' : '↗'}
+				</a>
+			</div>
+		{/each}
+	</div>
+</section>
 
 {#if backendMode !== 'convex'}
 	<div class="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
@@ -245,9 +306,6 @@
 		</section>
 
 		<section class="card p-5">
-			<h2 class="section-title mb-2">What the hub never receives</h2>
-			<ul class="space-y-1.5 text-sm text-slate-400">
-			<div class="card mb-4 p-5">
 			<h2 class="section-title mb-3">Central wallet & platform heartbeat</h2>
 			<div class="grid gap-3 sm:grid-cols-3">
 				<div class="rounded-xl bg-ink-900 px-3 py-2.5">
@@ -266,9 +324,12 @@
 					{#if hb?.ok}<p class="mt-1 text-2xs text-mint-400">Last accepted {new Date().toLocaleTimeString()}</p>{/if}
 				</div>
 			</div>
-		</div>
+		</section>
 
-			{#each ['Message bodies and inbox content', 'Platform credentials and OAuth tokens', 'API keys or password material', 'Wallet or payment data'] as item}
+		<section class="card p-5">
+			<h2 class="section-title mb-2">What the hub never receives</h2>
+			<ul class="space-y-1.5 text-sm text-slate-400">
+				{#each ['Message bodies and inbox content', 'Platform credentials and OAuth tokens', 'API keys or password material', 'Wallet or payment data'] as item}
 					<li class="flex gap-2"><span class="text-slate-600" aria-hidden="true">✕</span>{item}</li>
 				{/each}
 			</ul>

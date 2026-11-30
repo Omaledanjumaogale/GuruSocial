@@ -37,11 +37,27 @@ function withTimeout<T>(promise: Promise<T>, action: string): Promise<T> {
 export function createConvexProvider(url: string): DataProvider {
 	const client = new ConvexHttpClient(url);
 
+	/**
+	 * Convex deliberately hides backend exception text in production. When the
+	 * deployment itself is unavailable (plan limit, outage, cold-start failure)
+	 * every call fails with an opaque "Server Error [Request ID: …]"; showing that
+	 * to someone trying to sign in is both alarming and useless. Infrastructure
+	 * failures get one calm, actionable sentence; application errors pass through.
+	 */
+	const INFRASTRUCTURE_FAILURE =
+		/Server Error|Request ID|exceeded the free plan|deployments have been disabled|Failed to fetch|NetworkError|load failed/i;
+
+	const friendlyMessage = (message: string): string => {
+		if (!INFRASTRUCTURE_FAILURE.test(message)) return message;
+		return "GuruSocial's cloud backend is temporarily unavailable. Nothing you entered was lost — retry in a moment. If this keeps happening, contact support with the time you saw it.";
+	};
+
 	const wrap = async <T>(fn: () => Promise<T>): Promise<T> => {
 		try {
 			return await fn();
 		} catch (e: any) {
-			throw new Error(String(e?.message ?? e).replace(/^Error: /, '').trim());
+			const raw = String(e?.message ?? e).replace(/^Error: /, '').trim();
+			throw new Error(friendlyMessage(raw));
 		}
 	};
 

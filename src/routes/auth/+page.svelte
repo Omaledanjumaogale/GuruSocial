@@ -134,7 +134,7 @@
 			</ul>
 		</div>
 		<p class="text-xs text-slate-500">
-			{backendMode === 'convex' ? 'Live Convex backend connected.' : 'Local demo provider — set VITE_CONVEX_URL for live data.'}
+			{backendMode === 'convex' ? 'Secure E-WIN cloud sign-in.' : 'Local demo provider — set VITE_CONVEX_URL for live data.'}
 			Nothing is published to a real platform until you connect it.
 		</p>
 	</div>

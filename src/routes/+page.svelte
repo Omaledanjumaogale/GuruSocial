@@ -39,6 +39,12 @@
 		{ name: 'Discord', color: '#5865f2', glyph: '◆' }
 	];
 
+	const FEATURE_SHOTS = [
+		{ name: 'feature-learning', title: 'Guided learning', text: 'Playbooks and platform rule cards turn every campaign into a repeatable skill.' },
+		{ name: 'feature-workflow', title: 'Approval-ready workflow', text: 'Drafts flow from composer to reviewer to queue without leaving the workspace.' },
+		{ name: 'feature-community', title: 'Community in reach', text: 'Comments, DMs and reviews land in one inbox with AI-suggested replies.' }
+	];
+
 	const PILLARS = [
 		{ icon: '✦', title: 'AI Composer', text: 'Point it at a URL, article, PDF or a one-line idea and get platform-tuned drafts — hook formulas, per-network rewrites, first comments and hashtags, ready to schedule.', tag: 'Blotato × Buffer' },
 		{ icon: '⌨', title: 'One API + MCP server', text: 'Publish, schedule, engage and read analytics over REST or MCP. API keys with scopes, sandbox mode, webhooks and request logs — docs included.', tag: 'Ayrshare × PostMCP' },
@@ -115,6 +121,50 @@
 					<p class="mt-1.5 text-sm leading-relaxed text-slate-400">{pillar.text}</p>
 				</div>
 			{/each}
+		</div>
+	</section>
+
+	<!-- Inside the command center: dashboard preview + capability stills -->
+	<section class="mx-auto max-w-6xl px-4 pb-16" aria-labelledby="inside-heading">
+		<div class="card overflow-hidden">
+			<picture>
+				<source media="(max-width: 640px)" srcset="/images/responsive/dashboard-ecosystem-640.webp" />
+				<img
+					src="/images/generated/dashboard-ecosystem.webp"
+					width="1392"
+					height="752"
+					alt="The GuruSocial dashboard: unified queue, engagement inbox and the E-WIN ecosystem panel in one view"
+					loading="lazy"
+					decoding="async"
+					class="h-auto w-full border-b border-line object-cover"
+				/>
+			</picture>
+			<div class="p-6 sm:p-8">
+				<p class="eyebrow">Inside the command center</p>
+				<h2 id="inside-heading" class="mt-2 font-display text-display-sm font-semibold tracking-tight text-white">One workspace, every workflow.</h2>
+				<div class="mt-6 grid gap-4 sm:grid-cols-3">
+					{#each FEATURE_SHOTS as feature}
+						<figure class="overflow-hidden rounded-xl border border-line bg-white/[0.03]">
+							<picture>
+								<source media="(max-width: 640px)" srcset={'/images/responsive/' + feature.name + '-640.webp'} />
+								<img
+									src={'/images/generated/' + feature.name + '.webp'}
+									width="1392"
+									height="752"
+									alt=""
+									loading="lazy"
+									decoding="async"
+									class="h-auto w-full border-b border-line object-cover"
+								/>
+							</picture>
+							<figcaption class="p-4">
+								<span class="text-sm font-bold text-white">{feature.title}</span>
+								<span class="mt-1 block text-xs leading-relaxed text-slate-400">{feature.text}</span>
+							</figcaption>
+						</figure>
+					{/each}
+				</div>
+			</div>
 		</div>
 	</section>
 

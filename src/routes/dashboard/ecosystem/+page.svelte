@@ -155,7 +155,7 @@
 			<div class={'rounded-xl border p-4 ' + (app.current ? 'border-guru-500/40 bg-guru-500/[0.06]' : 'border-ink-700 bg-ink-900/60')}>
 				<div class="flex items-center justify-between gap-2">
 					<h3 class="font-display text-sm font-bold text-white">{app.name}</h3>
-					{#if app.current}<span class="chip bg-guru-500/15 text-[10px] text-guru-300">You are here</span>{/if}
+					{#if app.current}<span class="chip bg-guru-500/15 text-3xs text-guru-300">You are here</span>{/if}
 				</div>
 				<p class="mt-0.5 text-2xs uppercase tracking-widest text-slate-500">{app.role}</p>
 				<p class="mt-2 text-xs leading-relaxed text-slate-400">{app.copy}</p>
@@ -258,7 +258,7 @@
 						{#each ENDPOINTS as endpoint}
 							<tr>
 								<td class="py-2.5">
-									<span class={`chip text-[10px] ${endpoint.method === 'GET' ? 'bg-ink-800 text-slate-300' : 'bg-guru-600/15 text-guru-300'}`}>
+									<span class={`chip text-3xs ${endpoint.method === 'GET' ? 'bg-ink-800 text-slate-300' : 'bg-guru-600/15 text-guru-300'}`}>
 										{endpoint.method}
 									</span>
 								</td>
@@ -344,8 +344,8 @@
 				{#each status.history as link}
 					<div class="mb-2 rounded-lg bg-ink-900 px-3 py-2 text-xs">
 						<div class="flex items-center justify-between gap-2">
-							<span class="truncate font-mono text-[11px] text-slate-300">{link.hubUserId}</span>
-							<span class={`chip text-[10px] ${link.status === 'active' ? 'bg-mint-500/15 text-mint-300' : 'bg-ink-800 text-slate-500'}`}>
+							<span class="truncate font-mono text-2xs text-slate-300">{link.hubUserId}</span>
+							<span class={`chip text-3xs ${link.status === 'active' ? 'bg-mint-500/15 text-mint-300' : 'bg-ink-800 text-slate-500'}`}>
 								{link.status}
 							</span>
 						</div>

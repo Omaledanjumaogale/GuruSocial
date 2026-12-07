@@ -1,16 +1,14 @@
 /**
  * Data layer selector + session store.
  *
- * Live mode: when VITE_CONVEX_URL is set, reads/writes go to the deployed Convex
- * backend. Reads may fall back to the bundled demo dataset during a network
- * outage so the interface keeps rendering; writes never fall back (a silently
- * dropped write is worse than an error), and authentication never falls back at
- * all. Storage is wrapped (src/lib/util/storage.ts) so blocked localStorage can
- * never break sign-in.
+ * Every deployment reads and writes the Convex backend. There is no bundled or
+ * fabricated dataset: during an outage the interface shows an honest, empty
+ * state and the backend error, because invented data in a production workspace
+ * is worse than no data. Storage is wrapped (src/lib/util/storage.ts) so blocked
+ * localStorage can never break sign-in.
  */
 import { writable, get } from 'svelte/store';
 import type { DataProvider, User } from '../types';
-import { localProvider, ensureDemoSession } from './local';
 import { createConvexProvider } from './convex';
 import { storage } from '../util/storage';
 
@@ -21,16 +19,13 @@ export const CONVEX_HTTP_URL =
 export const PUBLIC_APP_URL =
 	(import.meta.env.VITE_PUBLIC_APP_URL as string | undefined) ??
 	(typeof location !== 'undefined' ? location.origin : 'https://gurusocial.ewinproject.org');
-export const backendMode: 'convex' | 'local' = CONVEX_URL ? 'convex' : 'local';
+/** 'unconfigured' means the build shipped without VITE_CONVEX_URL — a release error, surfaced plainly. */
+export const backendMode: 'convex' | 'unconfigured' = CONVEX_URL ? 'convex' : 'unconfigured';
 
-/**
- * Which data is actually on screen. The shell reads this to label demo
- * fallbacks honestly: mock data is shown, and live data replaces it as soon as
- * the backend answers again.
- */
-export const dataSource = writable<'live' | 'demo'>(CONVEX_URL ? 'live' : 'demo');
+/** Which data is actually on screen: live backend data, or an honest outage state. */
+export const dataSource = writable<'live' | 'unavailable'>('live');
 
-/** Only network-shaped failures trigger the demo read fallback. */
+/** Only network-shaped failures are treated as an outage; auth errors are not. */
 function isNetworkError(e: unknown): boolean {
 	const msg = String((e as any)?.message ?? e);
 	if (
@@ -68,7 +63,7 @@ const READ_METHODS: Record<string, string[]> = {
 	ewin: ['status']
 };
 
-/** Reads that may degrade to demo data during an outage. */
+/** Reads that surface a read-specific outage message. */
 const FALLBACK_READS = new Set(
 	Object.entries(READ_METHODS).flatMap(([section, methods]) => methods.map((m) => `${section}.${m}`))
 );
@@ -97,34 +92,33 @@ function withReadCache(provider: DataProvider): DataProvider {
 	return out as DataProvider;
 }
 
-function withFallback(convex: DataProvider, local: DataProvider): DataProvider {
+/**
+ * Honest outage handling. A network-shaped failure on a read means the answer is
+ * unknown — never that some other dataset should be shown. The store flips to
+ * 'unavailable' so the shell can say so, and the caller still receives the
+ * error. Writes keep their explicit "not saved" message.
+ */
+function withOutageSignal(convex: DataProvider): DataProvider {
 	const wrapSection = <S extends keyof DataProvider>(section: S): DataProvider[S] => {
 		const out: Record<string, unknown> = {};
 		for (const [method, fn] of Object.entries(convex[section])) {
 			const key = `${String(section)}.${method}`;
-			const mayUseDemo = FALLBACK_READS.has(key);
 			out[method] = async (...args: any[]) => {
 				try {
 					const value = await (fn as any)(...args);
-					if (mayUseDemo) dataSource.set('live');
+					dataSource.set('live');
 					return value;
 				} catch (e) {
 					if (!isNetworkError(e)) throw e;
-					if (!mayUseDemo) {
+					dataSource.set('unavailable');
+					if (!FALLBACK_READS.has(key)) {
 						throw new Error(
 							'We could not reach the server, so this change was not saved. Try again when your connection returns.'
 						);
 					}
-					console.warn(`[gurusocial] Convex unreachable for ${key} — showing demo data`);
-					// A Convex session token has no local session; create one so the
-					// demo workspace can answer this read, then seed it once.
-					try {
-						await ensureDemoSession(String(args[0] ?? ''));
-					} catch {
-						/* seeding is best effort */
-					}
-					dataSource.set('demo');
-					return (local[section] as any)[method](...args);
+					throw new Error(
+						'We could not reach the GuruSocial backend. Nothing you entered was lost — retry when your connection returns.'
+					);
 				}
 			};
 		}
@@ -136,9 +130,31 @@ function withFallback(convex: DataProvider, local: DataProvider): DataProvider {
 	return wrapped as unknown as DataProvider;
 }
 
-const liveProvider = CONVEX_URL ? createConvexProvider(CONVEX_URL) : null;
-const baseProvider: DataProvider = liveProvider ? withFallback(liveProvider, localProvider) : localProvider;
-export const data: DataProvider = liveProvider ? withReadCache(baseProvider) : baseProvider;
+/**
+ * A build without VITE_CONVEX_URL has no backend at all. Every call fails with a
+ * message that names the missing build variable instead of pretending to work.
+ */
+const missingBackend: DataProvider = new Proxy({} as DataProvider, {
+	get: (_t, section) =>
+		new Proxy(
+			{},
+			{
+				get:
+					() =>
+					async () => {
+						throw new Error(
+							'This build has no backend configured (VITE_CONVEX_URL is missing). Sign-in and data are unavailable until it is redeployed with the production Convex URL.'
+						);
+					}
+			}
+		)
+}) as DataProvider;
+
+export const data: DataProvider = CONVEX_URL
+	? withReadCache(withOutageSignal(createConvexProvider(CONVEX_URL)))
+	: missingBackend;
+
+
 
 const TOKEN_KEY = 'gurusocial.token.v1';
 
@@ -222,9 +238,9 @@ export async function signUp(email: string, name: string, password: string) {
 	const res = await data.auth.signUp(email, name, password);
 	persistToken(res.token);
 	try {
-		await data.auth.seedWorkspace(res.token);
+		await data.auth.initWorkspace(res.token);
 	} catch {
-		/* the demo provider seeds synchronously at signup; a live backend seeds lazily */
+		/* optional starter content; sign-up itself must not fail if this does */
 	}
 	const user = res.user ?? (await data.auth.me(res.token));
 	session.set({ token: res.token, user, ready: true });

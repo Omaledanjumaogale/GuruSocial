@@ -26,32 +26,11 @@
 		try {
 			await data.harvest.create($session.token!, { targetUrl, goal, mode });
 			showCreate = false;
-			toast('Harvest job queued. The RAE sidecar picks it up; run `python sidecar/reverse-api-bridge.py` locally to execute.');
-			await simulate(targetUrl);
+			toast('Harvest job queued. It stays queued until the RAE sidecar runs the capture — statuses change only when real work happens.');
 			await load();
 		} catch (e: any) {
 			toast(e.message, 'error');
 		}
-	}
-
-	/**
-	 * Demo pipeline: because the RAE engine runs a real browser locally, the web
-	 * dashboard records the job and — in this build — walks the same pipeline
-	 * stages so you can see the flow end to end. The local sidecar replaces this
-	 * simulation with real captures via `python sidecar/reverse-api-bridge.py`.
-	 */
-	async function simulate(url: string) {
-		await new Promise((r) => setTimeout(r, 600));
-		await data.harvest.updateStatus($session.token!, jobs[0]?._id ?? 'pending', 'capturing');
-		await new Promise((r) => setTimeout(r, 800));
-		await data.harvest.updateStatus($session.token!, jobs[0]?._id ?? 'pending', 'generating');
-		await new Promise((r) => setTimeout(r, 700));
-		await data.harvest.updateStatus($session.token!, jobs[0]?._id ?? 'pending', 'ready', {
-			endpointsFound: 3 + Math.floor(Math.random() * 9),
-			generatedClient: 'python',
-			keysFound: ['authorization header', 'x-api-key header'],
-			notes: `Captured ${goal || 'traffic'} from ${url}. Generated typed client (see sidecar output dir ./scripts/<app>_api/).`
-		});
 	}
 
 	async function remove(j: any) {
@@ -79,7 +58,7 @@
 		</div>
 		<details class="mt-3">
 			<summary class="cursor-pointer text-xs font-bold text-slate-400">Run the sidecar locally</summary>
-			<pre class="mt-2 overflow-x-auto rounded-xl bg-ink-950 p-3 text-[11px] leading-relaxed text-slate-300"><code>{`# one-time
+			<pre class="mt-2 overflow-x-auto rounded-xl bg-ink-950 p-3 text-2xs leading-relaxed text-slate-300"><code>{`# one-time
 uv tool install reverse-api-engineer   # or: pip install reverse-api-engineer
 
 # then, from the GuruSocial folder — executes the queued jobs:
@@ -99,9 +78,9 @@ python sidecar/reverse-api-bridge.py --once`}</code></pre>
 						<div class="min-w-0 flex-1">
 							<div class="flex flex-wrap items-center gap-2">
 								<StatusPill status={j.status} />
-								<span class="chip bg-ink-700 text-[10px] text-slate-400">{j.mode} mode</span>
-								{#if j.generatedClient}<span class="chip bg-guru-600/20 text-[10px] text-guru-400">{j.generatedClient} client</span>{/if}
-								<span class="text-[10px] text-slate-500">{new Date(j.createdAt).toLocaleString()}</span>
+								<span class="chip bg-ink-700 text-3xs text-slate-400">{j.mode} mode</span>
+								{#if j.generatedClient}<span class="chip bg-guru-600/20 text-3xs text-guru-400">{j.generatedClient} client</span>{/if}
+								<span class="text-3xs text-slate-500">{new Date(j.createdAt).toLocaleString()}</span>
 							</div>
 							<p class="mt-1.5 truncate text-sm font-bold text-white">{j.targetUrl}</p>
 							<p class="text-xs text-slate-500">Goal: {j.goal}</p>

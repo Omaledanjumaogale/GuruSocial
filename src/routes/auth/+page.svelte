@@ -63,6 +63,17 @@
 		location.href = url;
 	}
 
+	/**
+	 * Single sign-on through the central E-WIN hub. The hub authenticates the
+	 * account, then calls this deployment's signed /integrations/ewin/session
+	 * endpoint and sends the browser back here with ?token=…&provider=ewin —
+	 * the same landing path the OAuth providers use, handled in onMount above.
+	 */
+	function startEwin() {
+		const here = `${location.origin}/auth`;
+		location.href = `https://ewinproject.org/api/sso/start?platform=gurusocial&return=${encodeURIComponent(here)}`;
+	}
+
 	function validate(): boolean {
 		const errors: Record<string, string> = {};
 		if (!email.includes('@')) errors.email = 'Enter a valid email address.';
@@ -125,7 +136,7 @@
 			</h2>
 			<p class="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
 				Publishing, scheduling, a unified inbox, analytics, CRM, agent automations, an MCP server and a developer
-				API — across 15 platforms. New workspaces start with a full demo dataset that real data replaces as you work.
+				API — across 15 platforms. A new workspace opens empty and real: connect a channel and your own content, drafts and analytics appear.
 			</p>
 			<ul class="mt-6 space-y-2 text-sm text-slate-300">
 				{#each ['One queue across every network', 'Approval flow with role-based access', 'Private messaging with the operator team', 'Installable app, offline shell'] as line}
@@ -134,7 +145,7 @@
 			</ul>
 		</div>
 		<p class="text-xs text-slate-500">
-			{backendMode === 'convex' ? 'Secure E-WIN cloud sign-in.' : 'Local demo provider — set VITE_CONVEX_URL for live data.'}
+			{backendMode === 'convex' ? 'Secure E-WIN cloud sign-in.' : 'Sign-in is unavailable: this build shipped without VITE_CONVEX_URL.'}
 			Nothing is published to a real platform until you connect it.
 		</p>
 	</div>
@@ -145,7 +156,7 @@
 				<Logo size={40} wordClass="text-lg" />
 			</div>
 
-			<h1 class="font-display text-[2rem] font-semibold leading-tight tracking-tight text-white">{title}</h1>
+			<h1 class="font-display text-3xl font-semibold leading-tight tracking-tight text-white">{title}</h1>
 			<p class="mt-1.5 text-sm text-slate-400">
 				{mode === 'signin' ? 'Sign in to your command center.' : 'Free to start. No credit card required.'}
 			</p>
@@ -257,6 +268,18 @@
 					</p>
 				{/if}
 			</form>
+
+			<div class="mt-5">
+				<div class="mb-4 flex items-center gap-3 text-3xs font-bold uppercase tracking-widest text-slate-600">
+					<span class="h-px flex-1 bg-ink-700"></span>or<span class="h-px flex-1 bg-ink-700"></span>
+				</div>
+				<button type="button" class="btn btn-ghost w-full" onclick={startEwin} disabled={backendMode !== 'convex'}>
+					Continue with E-WIN
+				</button>
+				<p class="mt-2 text-center text-2xs leading-relaxed text-slate-500">
+					One E-WIN account for GuruSocial, GuruMarketer, LinkedInPark and the whole ecosystem.
+				</p>
+			</div>
 
 			<p class="mt-6 text-center text-sm text-slate-400">
 				{mode === 'signin' ? 'New to GuruSocial? ' : 'Already have a workspace? '}

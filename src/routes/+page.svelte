@@ -93,7 +93,7 @@
 			<div class="mt-10 flex flex-wrap items-center gap-2">
 				{#each PLATFORMS as p}
 					<span class="inline-flex items-center gap-1.5 rounded-full border border-ink-700 bg-ink-850 px-3 py-1.5 text-xs font-semibold text-slate-300">
-						<span class="grid h-4.5 w-4.5 place-items-center rounded-full text-[8px] font-black text-white" style={`background:${p.color}`}>{p.glyph}</span>
+						<span class="grid h-4.5 w-4.5 place-items-center rounded-full text-3xs font-black text-white" style={`background:${p.color}`}>{p.glyph}</span>
 						{p.name}
 					</span>
 				{/each}
@@ -115,7 +115,7 @@
 				<div class="card p-5">
 					<div class="flex items-center justify-between">
 						<span class="grid h-10 w-10 place-items-center rounded-xl bg-guru-600/20 text-lg text-guru-400">{pillar.icon}</span>
-						<span class="text-[10px] font-bold uppercase tracking-widest text-slate-600">{pillar.tag}</span>
+						<span class="text-3xs font-bold uppercase tracking-widest text-slate-600">{pillar.tag}</span>
 					</div>
 					<h3 class="mt-3 text-base font-bold text-white">{pillar.title}</h3>
 					<p class="mt-1.5 text-sm leading-relaxed text-slate-400">{pillar.text}</p>

@@ -56,7 +56,7 @@
 					<div class="rounded-xl border border-ink-600 p-3">
 						<div class="flex items-center justify-between">
 							<p class="text-sm font-bold text-white">{r.label}</p>
-							{#if r.key === 'owner'}<span class="chip bg-guru-600/20 text-[10px] text-guru-400">that's you</span>{/if}
+							{#if r.key === 'owner'}<span class="chip bg-guru-600/20 text-3xs text-guru-400">that's you</span>{/if}
 						</div>
 						<p class="mt-0.5 text-xs text-slate-500">{r.hint}</p>
 					</div>
@@ -73,7 +73,7 @@
 			<div class="space-y-1.5">
 				{#each audit as a}
 					<div class="flex items-center gap-2.5 rounded-lg bg-ink-900 px-3 py-2 text-xs">
-						<span class="font-mono text-[10px] text-slate-600">{new Date(a.createdAt).toLocaleTimeString()}</span>
+						<span class="font-mono text-3xs text-slate-600">{new Date(a.createdAt).toLocaleTimeString()}</span>
 						<span class="font-semibold text-slate-300">{a.action}</span>
 						<span class="truncate text-slate-500">{a.target} {a.detail ? '· ' + a.detail : ''}</span>
 						<span class="ml-auto shrink-0 text-slate-600">{a.actor}</span>

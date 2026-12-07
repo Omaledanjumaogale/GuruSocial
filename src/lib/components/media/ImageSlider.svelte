@@ -74,22 +74,24 @@
 		};
 	});
 
-	function onKeydown(event: KeyboardEvent) {
-		if (event.key === 'ArrowRight') go(index + 1);
-		if (event.key === 'ArrowLeft') go(index - 1);
-	}
 </script>
 
+<!--
+	The slide region is a labelled group, not an interactive control: keyboard
+	navigation lives on the Previous/Next buttons, which are real <button>
+	elements and therefore reachable by Tab and Enter/Space. Hover and focus
+	pausing are attached as passive pointer/focus listeners on the region.
+-->
 <section
 	class="relative overflow-hidden rounded-3xl border border-ink-700 bg-ink-900"
 	data-testid="promo-slider"
+	role="group"
 	aria-roledescription="carousel"
 	aria-label="GuruSocial highlights"
-	onmouseenter={() => (paused = true)}
-	onmouseleave={() => (paused = false)}
+	onpointerenter={() => (paused = true)}
+	onpointerleave={() => (paused = false)}
 	onfocusin={() => (paused = true)}
 	onfocusout={() => (paused = false)}
-	onkeydown={onKeydown}
 >
 	<div class="grid items-center gap-0 md:grid-cols-2">
 		<div class="order-2 p-6 sm:p-9 md:order-1">

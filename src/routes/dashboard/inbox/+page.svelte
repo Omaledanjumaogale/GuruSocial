@@ -106,11 +106,11 @@
 						<div class="flex items-center gap-2">
 							<PlatformBadge platform={item.platform} />
 							<span class="text-sm font-bold text-white">{item.fromUser}</span>
-							<span class={`chip text-[10px] ${item.type === 'dm' ? 'bg-sky-500/15 text-sky-300' : item.type === 'review' ? 'bg-amber-500/15 text-amber-300' : 'bg-ink-700 text-slate-400'}`}>{item.type}</span>
-							{#if item.status === 'unread'}<span class="ml-auto h-2 w-2 rounded-full bg-guru-500"></span>{:else if item.status === 'replied'}<span class="ml-auto text-[10px] text-mint-400">✓ replied</span>{/if}
+							<span class={`chip text-3xs ${item.type === 'dm' ? 'bg-sky-500/15 text-sky-300' : item.type === 'review' ? 'bg-amber-500/15 text-amber-300' : 'bg-ink-700 text-slate-400'}`}>{item.type}</span>
+							{#if item.status === 'unread'}<span class="ml-auto h-2 w-2 rounded-full bg-guru-500"></span>{:else if item.status === 'replied'}<span class="ml-auto text-3xs text-mint-400">✓ replied</span>{/if}
 						</div>
 						<p class="mt-1.5 line-clamp-2 text-sm text-slate-300">{item.message}</p>
-						<p class="mt-1 text-[10px] text-slate-600">{timeAgo(item.sentAt)} · {item.platform}</p>
+						<p class="mt-1 text-3xs text-slate-600">{timeAgo(item.sentAt)} · {item.platform}</p>
 					</button>
 				{/each}
 			</div>
@@ -130,7 +130,7 @@
 				<div class="mt-4 rounded-xl bg-ink-900 p-4 text-sm leading-relaxed text-slate-200">{activeItem.message}</div>
 				{#if activeItem.repliedMessage}
 					<div class="mt-3 rounded-xl border border-mint-500/30 bg-mint-500/10 p-3 text-sm text-mint-300">
-						<p class="mb-1 text-[10px] font-bold uppercase tracking-widest">You replied</p>
+						<p class="mb-1 text-3xs font-bold uppercase tracking-widest">You replied</p>
 						{activeItem.repliedMessage}
 					</div>
 				{:else}

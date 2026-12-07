@@ -96,7 +96,7 @@
 			{#each days as date, i}
 				<div class="card flex min-h-40 flex-col p-3 {date.toDateString() === new Date().toDateString() ? 'ring-1 ring-guru-500/50' : ''}">
 					<div class="mb-2 flex items-baseline justify-between">
-						<span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">{DAYS[DOWNSHIFT(i)]}</span>
+						<span class="text-3xs font-bold uppercase tracking-widest text-slate-500">{DAYS[DOWNSHIFT(i)]}</span>
 						<span class={`text-sm font-bold ${date.toDateString() === new Date().toDateString() ? 'text-guru-400' : 'text-slate-300'}`}>{date.getDate()}</span>
 					</div>
 					<div class="space-y-1.5">
@@ -104,9 +104,9 @@
 							<button class="w-full rounded-lg border border-sky-500/30 bg-sky-500/10 p-2 text-left" onclick={() => (detailPost = p)}>
 								<div class="flex items-center gap-1">
 									{#each p.platforms.slice(0, 4) as plat}<PlatformBadge platform={plat} size="sm" />{/each}
-									<span class="ml-auto text-[10px] tabular-nums text-sky-300">{new Date(p.scheduledAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+									<span class="ml-auto text-3xs tabular-nums text-sky-300">{new Date(p.scheduledAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
 								</div>
-								<p class="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-300">{p.content}</p>
+								<p class="mt-1 line-clamp-2 text-2xs leading-snug text-slate-300">{p.content}</p>
 							</button>
 						{/each}
 						{#each publishedOn(date) as p}
@@ -114,7 +114,7 @@
 								<div class="flex items-center gap-1">
 									{#each p.platforms.slice(0, 4) as plat}<PlatformBadge platform={plat} size="sm" />{/each}
 								</div>
-								<p class="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-400">{p.content}</p>
+								<p class="mt-1 line-clamp-2 text-2xs leading-snug text-slate-400">{p.content}</p>
 							</button>
 						{/each}
 					</div>
@@ -131,7 +131,7 @@
 				<div class="overflow-x-auto">
 					<table class="w-full text-xs">
 						<thead>
-							<tr class="text-left text-[10px] uppercase tracking-widest text-slate-500">
+							<tr class="text-left text-3xs uppercase tracking-widest text-slate-500">
 								<th class="pb-2">Platform</th>
 								{#each DAYS as d}<th class="pb-2 text-center">{d}</th>{/each}
 							</tr>
@@ -145,7 +145,7 @@
 										<td class="py-2 text-center">
 											<button
 												onclick={() => toggleSlot(platform, dayIdx, active ? slots.find((s) => s.platform === platform && s.dayOfWeek === dayIdx).timeOfDay : '09:00')}
-												class={`h-6 w-6 rounded-md text-[10px] font-bold transition ${active ? 'bg-mint-500/25 text-mint-400' : 'bg-ink-700 text-slate-600 hover:bg-ink-600'}`}
+												class={`h-6 w-6 rounded-md text-3xs font-bold transition ${active ? 'bg-mint-500/25 text-mint-400' : 'bg-ink-700 text-slate-600 hover:bg-ink-600'}`}
 											>{active ? '✓' : '+'}</button>
 										</td>
 									{/each}
@@ -164,7 +164,7 @@
 							<div class="flex items-center gap-1.5">
 								{#each p.platforms.slice(0, 3) as plat}<PlatformBadge platform={plat} size="sm" />{/each}
 							</div>
-							<span class="text-[10px] tabular-nums text-slate-500">{new Date(p.scheduledAt).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+							<span class="text-3xs tabular-nums text-slate-500">{new Date(p.scheduledAt).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })}</span>
 						</div>
 						<p class="mt-1 line-clamp-2 text-xs text-slate-300">{p.content}</p>
 					</button>

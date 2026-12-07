@@ -167,13 +167,13 @@
 			{#if ewinCode}
 				<div class="rounded-xl border border-mint-500/40 bg-mint-500/10 p-3">
 					<p class="break-all font-mono text-sm text-mint-300">{ewinCode}</p>
-					<p class="mt-1 text-[10px] text-slate-400">Shown once · expires {new Date(ewinExpiry!).toLocaleTimeString()}</p>
+					<p class="mt-1 text-3xs text-slate-400">Shown once · expires {new Date(ewinExpiry!).toLocaleTimeString()}</p>
 				</div>
 			{/if}
 			<button class="btn btn-ghost mt-3" onclick={issueEwinCode} disabled={issuingCode || backendMode !== 'convex'}>
 				{issuingCode ? 'Generating…' : 'Generate connection code'}
 			</button>
-			{#if backendMode !== 'convex'}<p class="mt-2 text-[10px] text-amber-300">Requires the live backend.</p>{/if}
+			{#if backendMode !== 'convex'}<p class="mt-2 text-3xs text-amber-300">Requires the live backend.</p>{/if}
 		</div>
 
 		<div class="card p-5">
@@ -181,12 +181,13 @@
 			<div class="space-y-2 text-sm">
 				<div class="flex justify-between rounded-xl bg-ink-900 px-3 py-2"><span class="text-slate-400">Email</span><span class="text-white">{$session.user?.email}</span></div>
 				<div class="flex justify-between rounded-xl bg-ink-900 px-3 py-2"><span class="text-slate-400">Plan</span><span class="font-bold text-guru-400 uppercase">{$session.user?.plan}</span></div>
-				<div class="flex justify-between rounded-xl bg-ink-900 px-3 py-2"><span class="text-slate-400">Data backend</span><span class="text-white">{backendMode === 'convex' ? 'Convex (live)' : 'Local demo (browser)'}</span></div>
-				<div class="flex justify-between rounded-xl bg-ink-900 px-3 py-2"><span class="text-slate-400">Version</span><span class="font-mono text-white">1.0.0</span></div>
+				<div class="flex justify-between rounded-xl bg-ink-900 px-3 py-2"><span class="text-slate-400">Data backend</span><span class="text-white">{backendMode === 'convex' ? 'Convex (live)' : 'Not configured'}</span></div>
+				<div class="flex justify-between rounded-xl bg-ink-900 px-3 py-2"><span class="text-slate-400">Version</span><span class="font-mono text-white">1.2.0</span></div>
 			</div>
-			{#if backendMode === 'local'}
-				<p class="mt-3 rounded-xl border border-guru-500/30 bg-guru-600/10 p-3 text-xs leading-relaxed text-guru-300">
-					This workspace is running on the in-browser demo provider. Set <code>VITE_CONVEX_URL</code> and run <code>npx convex deploy</code> to switch to the live Convex backend — schema and API are identical.
+			{#if backendMode === 'unconfigured'}
+				<p class="mt-3 rounded-xl border border-rose-500/30 bg-rose-600/10 p-3 text-xs leading-relaxed text-rose-300">
+					This build shipped without <code>VITE_CONVEX_URL</code>, so sign-in and every workspace action are unavailable.
+					Redeploy with the production Convex URL — there is no offline or sample data to fall back to.
 				</p>
 			{/if}
 		</div>

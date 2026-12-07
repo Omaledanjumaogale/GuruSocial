@@ -1,7 +1,7 @@
 /**
- * Convex provider — the production data path. Talks to a deployed Convex
- * backend (set VITE_CONVEX_URL, then run `npx convex deploy`). Function names
- * mirror `src/lib/data/local.ts` and the `convex/` modules.
+ * Convex provider — the only data path. Talks to a deployed Convex backend
+ * (set VITE_CONVEX_URL, then run `npx convex deploy`). Function names mirror
+ * the `convex/` modules exactly.
  */
 import { ConvexHttpClient } from 'convex/browser';
 import { anyApi } from 'convex/server';
@@ -126,7 +126,7 @@ export function createConvexProvider(url: string): DataProvider {
 				),
 			updateProfile: (token, patch) => wrap(() => client.mutation(api.auth.updateProfile, { token, ...patch })),
 			changePassword: (token, current, next) => wrap(() => client.mutation(api.auth.changePassword, { token, current, next })),
-			seedWorkspace: (token) => wrap(() => client.mutation(api.seed.seedWorkspace, { token }))
+			initWorkspace: (token) => wrap(() => client.mutation(api.seed.initWorkspace, { token }))
 		},
 		profiles: {
 			list: (token) => wrap(() => client.query(api.profiles.list, { token })),
@@ -266,6 +266,10 @@ export function createConvexProvider(url: string): DataProvider {
 			start: (token, subject, body) => wrap(() => client.mutation(api.messaging.start, { token, subject, body })),
 			unreadCount: (token) => wrap(() => client.query(api.messaging.unreadCount, { token })),
 			markRead: (token, conversationId) => wrap(() => client.mutation(api.messaging.markRead, { token, conversationId }))
+		},
+		workforce: {
+			delegate: (token, agentId, message, conversationId) =>
+				wrap(() => client.action(api.gurubot.delegate, { token, agentId, message, conversationId }))
 		},
 		notifications: {
 			list: (token, limit) => wrap(() => client.query(api.notifications.list, { token, limit })),

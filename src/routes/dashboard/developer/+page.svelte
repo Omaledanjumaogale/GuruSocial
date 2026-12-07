@@ -102,12 +102,12 @@
 							<div class="min-w-0 flex-1">
 								<div class="flex flex-wrap items-center gap-2">
 									<span class="text-sm font-bold text-white">{k.name}</span>
-									<span class={`chip text-[10px] ${k.mode === 'live' ? 'bg-mint-500/15 text-mint-400' : 'bg-amber-500/15 text-amber-300'}`}>{k.mode}</span>
-									{#if k.revokedAt}<span class="chip bg-rose-500/15 text-[10px] text-rose-300">revoked</span>{/if}
+									<span class={`chip text-3xs ${k.mode === 'live' ? 'bg-mint-500/15 text-mint-400' : 'bg-amber-500/15 text-amber-300'}`}>{k.mode}</span>
+									{#if k.revokedAt}<span class="chip bg-rose-500/15 text-3xs text-rose-300">revoked</span>{/if}
 								</div>
 								<p class="mt-0.5 font-mono text-xs text-slate-500">{k.keyPrefix}••••••••</p>
 								<div class="mt-1 flex flex-wrap gap-1">
-									{#each k.scopes as s}<span class="chip bg-ink-700 px-1.5 py-0.5 text-[9px] text-slate-400">{s}</span>{/each}
+									{#each k.scopes as s}<span class="chip bg-ink-700 px-1.5 py-0.5 text-3xs text-slate-400">{s}</span>{/each}
 								</div>
 							</div>
 							{#if !k.revokedAt}
@@ -122,7 +122,7 @@
 		<div class="card p-5">
 			<h3 class="text-sm font-bold text-white">MCP server</h3>
 			<p class="mt-2 text-xs leading-relaxed text-slate-400">Give Claude, ChatGPT, Cursor or any MCP client your social stack as tools:</p>
-			<pre class="mt-3 overflow-x-auto rounded-xl bg-ink-950 p-3 text-[11px] text-slate-300"><code>POST {mcpUrl}
+			<pre class="mt-3 overflow-x-auto rounded-xl bg-ink-950 p-3 text-2xs text-slate-300"><code>POST {mcpUrl}
 Authorization: Bearer gs_live_…</code></pre>
 			<ul class="mt-3 space-y-1.5 text-xs text-slate-400">
 				<li>• <code class="text-guru-400">create_post</code> — publish/schedule everywhere</li>
@@ -130,7 +130,7 @@ Authorization: Bearer gs_live_…</code></pre>
 				<li>• <code class="text-guru-400">list_profiles</code> / <code class="text-guru-400">list_posts</code></li>
 				<li>• <code class="text-guru-400">get_post_analytics</code></li>
 			</ul>
-			<p class="mt-3 text-[10px] text-slate-600">Sandbox keys return dry-run results — nothing is published.</p>
+			<p class="mt-3 text-3xs text-slate-600">Sandbox keys return dry-run results — nothing is published.</p>
 		</div>
 	</div>
 
@@ -144,7 +144,7 @@ Authorization: Bearer gs_live_…</code></pre>
 				<div class="mb-2 flex items-center justify-between rounded-xl border border-ink-600 p-3">
 					<div class="min-w-0">
 						<p class="truncate text-xs text-slate-300">{h.url}</p>
-						<p class="text-[10px] text-slate-500">{h.events.join(', ')}</p>
+						<p class="text-3xs text-slate-500">{h.events.join(', ')}</p>
 					</div>
 					<button class="btn btn-danger px-2.5 py-1 text-xs" onclick={() => removeHook(h)}>✕</button>
 				</div>

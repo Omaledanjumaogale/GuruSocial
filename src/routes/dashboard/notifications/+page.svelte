@@ -104,7 +104,7 @@
 						<div class="min-w-0 flex-1">
 							<div class="flex flex-wrap items-center gap-2">
 								<p class="text-sm font-semibold text-white">{row.title}</p>
-								<span class="chip bg-ink-800 text-[10px] text-slate-400">{KIND_LABELS[row.kind] ?? row.kind}</span>
+								<span class="chip bg-ink-800 text-3xs text-slate-400">{KIND_LABELS[row.kind] ?? row.kind}</span>
 								<span class="text-2xs text-slate-600">{new Date(row.createdAt).toLocaleString()}</span>
 							</div>
 							<p class="mt-1 prose-line">{row.body}</p>

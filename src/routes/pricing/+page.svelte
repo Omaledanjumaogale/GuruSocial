@@ -83,7 +83,7 @@
 				<section class={`card flex flex-col p-6 ${plan.highlight ? 'ring-1 ring-guru-500/40' : ''}`}>
 					<div class="flex items-center justify-between">
 						<h2 class="font-display text-lg font-semibold text-white">{plan.name}</h2>
-						{#if plan.highlight}<span class="chip bg-guru-600/15 text-[10px] text-guru-300 ring-1 ring-guru-500/30">Most popular</span>{/if}
+						{#if plan.highlight}<span class="chip bg-guru-600/15 text-3xs text-guru-300 ring-1 ring-guru-500/30">Most popular</span>{/if}
 					</div>
 					<p class="mt-4 flex items-baseline gap-1.5">
 						<span class="font-display text-3xl font-semibold tracking-tight text-white">

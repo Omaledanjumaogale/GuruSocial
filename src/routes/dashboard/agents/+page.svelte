@@ -13,6 +13,34 @@
 	let testItem = $state<any>(null);
 	let testResult = $state('');
 
+	/* --- GuruBot workforce: the E-WIN agent that runs real work, not a mock --- */
+	const GURUBOT_AGENTS = [
+		{ id: 'content', label: 'Content agent', hint: 'Drafts the calendar for a campaign and hands back the posts it would publish.' },
+		{ id: 'growth', label: 'Growth agent', hint: 'Reads your analytics and proposes the next experiments.' },
+		{ id: 'support', label: 'Support agent', hint: 'Triages the unified inbox and drafts replies for your approval.' }
+	];
+	let botAgent = $state('content');
+	let botMessage = $state('');
+	let botThread = $state<Array<{ role: 'you' | 'agent'; text: string; simulated?: boolean }>>([]);
+	let botBusy = $state(false);
+	const botConversationId = 'gurusocial-agents';
+
+	async function askGuruBot() {
+		if (!botMessage.trim() || botBusy) return;
+		const instruction = botMessage.trim();
+		botThread = [...botThread, { role: 'you', text: instruction }];
+		botMessage = '';
+		botBusy = true;
+		try {
+			const res = await data.workforce.delegate($session.token!, botAgent, instruction, botConversationId);
+			botThread = [...botThread, { role: 'agent', text: res.reply, simulated: res.simulated }];
+		} catch (e: any) {
+			botThread = [...botThread, { role: 'agent', text: e.message }];
+		} finally {
+			botBusy = false;
+		}
+	}
+
 	const KINDS = [
 		{ key: 'dm_reply', label: 'DM auto-reply', hint: 'Reply to direct messages that match your trigger keywords.' },
 		{ key: 'comment_reply', label: 'Comment auto-reply', hint: 'Reply to comments on your posts within the platform window.' },
@@ -95,12 +123,12 @@
 						>{a.enabled ? '● running' : '○ paused'}</button>
 					</div>
 					<div class="mt-2 flex flex-wrap gap-1.5">
-						{#each a.platforms as p}<span class="chip bg-ink-700 text-[10px] text-slate-300"><PlatformBadge platform={p} size="sm" /> {p}</span>{/each}
+						{#each a.platforms as p}<span class="chip bg-ink-700 text-3xs text-slate-300"><PlatformBadge platform={p} size="sm" /> {p}</span>{/each}
 					</div>
 					<div class="mt-3 rounded-xl bg-ink-900 p-3">
-						<p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Trigger</p>
+						<p class="text-3xs font-bold uppercase tracking-widest text-slate-500">Trigger</p>
 						<p class="mt-0.5 text-xs text-slate-300">{a.trigger.type}{a.trigger.keywords?.length ? ': ' + a.trigger.keywords.map((k: string) => `"${k}"`).join(', ') : ''}</p>
-						<p class="mt-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Response</p>
+						<p class="mt-2 text-3xs font-bold uppercase tracking-widest text-slate-500">Response</p>
 						<p class="mt-0.5 text-xs text-slate-300">{a.responseTemplate}</p>
 					</div>
 					<div class="mt-3 flex items-center justify-between">
@@ -122,7 +150,7 @@
 				<div class="mb-2 rounded-xl border border-ink-600 p-3">
 					<div class="flex items-center justify-between text-xs">
 						<span class="font-bold text-white">{r.agent} agent</span>
-						<span class="chip bg-mint-500/15 text-[10px] text-mint-400">{r.status}</span>
+						<span class="chip bg-mint-500/15 text-3xs text-mint-400">{r.status}</span>
 					</div>
 					<p class="mt-1 text-xs text-slate-500">in: {r.input}</p>
 					<p class="text-xs text-slate-300">out: {r.output}</p>
@@ -130,6 +158,49 @@
 			{:else}
 				<p class="text-sm text-slate-500">No runs yet — use "Test run" on an automation.</p>
 			{/each}
+		</div>
+
+		<div class="card mt-4 p-5">
+			<div class="flex flex-wrap items-end justify-between gap-3">
+				<div>
+					<h3 class="text-sm font-bold text-white">GuruBot workforce</h3>
+					<p class="mt-1 text-xs text-slate-400">
+						GuruBot is the E-WIN Workspace OS agent. Hand it a job here and the same agent that serves the central hub
+						answers inside GuruSocial — no separate account, no second login.
+					</p>
+				</div>
+				<a class="text-xs font-bold text-guru-400 underline" href="https://ewinproject.org" target="_blank" rel="noreferrer">E-WIN hub ↗</a>
+			</div>
+
+			<div class="mt-4 grid gap-2 sm:grid-cols-3">
+				{#each GURUBOT_AGENTS as a}
+					<button
+						type="button"
+						class={`rounded-xl border p-3 text-left transition ${botAgent === a.id ? 'border-guru-500 bg-guru-500/10' : 'border-ink-600 hover:border-ink-600/80'}`}
+						onclick={() => (botAgent = a.id)}
+						aria-pressed={botAgent === a.id}
+					>
+						<span class="block text-xs font-bold text-white">{a.label}</span>
+						<span class="mt-1 block text-3xs leading-relaxed text-slate-400">{a.hint}</span>
+					</button>
+				{/each}
+			</div>
+
+			{#if botThread.length}
+				<div class="mt-4 space-y-2">
+					{#each botThread as m}
+						<div class={`rounded-xl p-3 text-xs ${m.role === 'you' ? 'bg-ink-900 text-slate-300' : 'border border-ink-600 text-slate-200'}`}>
+							<p class="mb-1 text-3xs font-bold uppercase tracking-widest text-slate-500">{m.role === 'you' ? 'You' : 'GuruBot'}{m.simulated ? ' · simulated' : ''}</p>
+							<p class="whitespace-pre-wrap leading-relaxed">{m.text}</p>
+						</div>
+					{/each}
+				</div>
+			{/if}
+
+			<form class="mt-4 flex flex-col gap-2 sm:flex-row" onsubmit={(e) => { e.preventDefault(); askGuruBot(); }}>
+				<input class="input flex-1" bind:value={botMessage} placeholder="e.g. Plan next week's launch posts for the Lagos audience" aria-label="Instruction for GuruBot" />
+				<button class="btn btn-primary" disabled={botBusy || !botMessage.trim()}>{botBusy ? 'GuruBot is working…' : 'Send to GuruBot'}</button>
+			</form>
 		</div>
 	{/if}
 </div>

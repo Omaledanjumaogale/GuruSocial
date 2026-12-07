@@ -36,7 +36,7 @@
 				const file = input.files?.[0];
 				if (!file) return;
 				const presigned = await data.media.presignUpload($session.token!, file.name, file.type);
-				// Demo provider returns a data URL (no upload needed); live provider presigns a PUT.
+				// R2 presigns a PUT; a returned data URL means the object was inlined instead.
 				let url = presigned.publicUrl;
 				if (presigned.uploadUrl.startsWith('http') && !presigned.uploadUrl.startsWith('blob')) {
 					const res = await fetch(presigned.uploadUrl, { method: 'PUT', body: file });
@@ -103,7 +103,7 @@
 						{#if a.contentType.startsWith('image/')}
 							<img src={a.url} alt={a.name} class="h-full w-full object-cover" />
 						{:else if a.contentType.startsWith('video/')}
-							<video src={a.url} class="h-full w-full object-cover" muted preload="metadata" />
+							<video src={a.url} class="h-full w-full object-cover" muted preload="metadata"></video>
 							<span class="chip absolute">▶ video</span>
 						{:else}
 							<span class="text-3xl">🗎</span>

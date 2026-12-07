@@ -103,7 +103,7 @@
 						<span class="font-bold tabular-nums text-white">{(f as { followers: number }).followers.toLocaleString()}</span>
 					</div>
 				{/each}
-				<p class="mt-3 text-[10px] text-slate-600">Follower snapshots capture every 5 days. Per-network figures appear only when that network reports them.</p>
+				<p class="mt-3 text-3xs text-slate-600">Follower snapshots capture every 5 days. Per-network figures appear only when that network reports them.</p>
 			</div>
 			<div class="card p-5">
 				<h3 class="mb-3 text-sm font-bold text-white">Competitor benchmarks</h3>

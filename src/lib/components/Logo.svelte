@@ -46,7 +46,7 @@
 		<circle cx="9.4" cy="36.4" r="1.9" fill="#FFFFFF" opacity="0.86" />
 	</svg>
 	{#if showWord}
-		<span class="font-display text-[1.06rem] font-bold tracking-[-0.02em] {wordClass}">
+		<span class="font-display text-lg font-bold tracking-[-0.02em] {wordClass}">
 			Guru<span class="brand-gradient">Social</span>
 		</span>
 	{/if}

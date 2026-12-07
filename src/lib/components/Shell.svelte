@@ -128,23 +128,23 @@
 							href={item.href}
 							onclick={() => (open = false)}
 							aria-current={active ? 'page' : undefined}
-							class={`group mb-0.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition ${
+							class={`group mb-0.5 flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
 								active
 									? 'bg-guru-600/15 text-white ring-1 ring-inset ring-guru-500/30'
 									: 'text-slate-400 hover:bg-ink-800 hover:text-slate-100'
 							}`}
 						>
 							<span
-								class={`grid h-5 w-5 place-items-center rounded text-[11px] ${
+								class={`grid h-5 w-5 place-items-center rounded text-2xs ${
 									active ? 'text-guru-300' : 'text-slate-500 group-hover:text-slate-300'
 								}`}>{item.icon}</span
 							>
 							<span class="flex-1 truncate">{item.label}</span>
 							{#if item.badge === 'messages' && messagesUnread > 0}
-								<span class="chip bg-guru-600 px-1.5 py-0 text-[10px] text-white">{messagesUnread}</span>
+								<span class="chip bg-guru-600 px-1.5 py-0 text-3xs text-white">{messagesUnread}</span>
 							{/if}
 							{#if item.badge === 'notifications' && notificationCount > 0}
-								<span class="chip bg-ink-700 px-1.5 py-0 text-[10px] text-slate-200">{notificationCount}</span>
+								<span class="chip bg-ink-700 px-1.5 py-0 text-3xs text-slate-200">{notificationCount}</span>
 							{/if}
 						</a>
 					{/each}
@@ -160,7 +160,7 @@
 				Ecosystem console →
 			</a>
 			<p class="text-2xs text-slate-600">
-				{backendMode === 'convex' ? 'Convex backend' : 'Local demo provider'} · v1.2.0
+				{backendMode === 'convex' ? 'Convex backend' : 'Backend not configured'} · v1.2.0
 			</p>
 		</div>
 	</aside>
@@ -180,11 +180,11 @@
 				<span class="text-xs text-slate-500">Workspace</span>
 				<span class="text-slate-700" aria-hidden="true">/</span>
 				<span class="truncate text-xs font-semibold text-slate-200">{current?.label ?? 'Overview'}</span>
-				{#if backendMode === 'convex' && $dataSource === 'demo'}
+				{#if $dataSource === 'unavailable'}
 					<span
-						class="chip ml-2 border border-amber-500/30 bg-amber-500/10 text-[10px] text-amber-300"
-						title="The live backend is unreachable, so bundled demo data is being shown. Live data resumes automatically.">
-						Demo data
+						class="chip ml-2 border border-amber-500/30 bg-amber-500/10 text-3xs text-amber-300"
+						title="The GuruSocial backend did not answer, so this view is showing nothing rather than invented data. It reconnects automatically.">
+						Reconnecting
 					</span>
 				{/if}
 			</div>
@@ -201,7 +201,7 @@
 					<span aria-hidden="true">◔</span>
 					{#if notificationCount > 0}
 						<span
-							class="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white"
+							class="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-3xs font-bold text-white"
 							>{notificationCount > 9 ? '9+' : notificationCount}</span
 						>
 					{/if}
@@ -218,7 +218,7 @@
 						{initials}
 					</div>
 					<div class="hidden sm:block">
-						<p class="max-w-[10rem] truncate text-[13px] font-semibold text-white">{user?.name ?? 'Workspace'}</p>
+						<p class="max-w-[10rem] truncate text-xs font-semibold text-white">{user?.name ?? 'Workspace'}</p>
 						<p class="text-2xs capitalize text-slate-500">{user?.role ?? 'member'} · {user?.plan ?? 'free'} plan</p>
 					</div>
 					<button
@@ -243,7 +243,7 @@
 			{#each MOBILE_NAV as item}
 				<a
 					href={item.href}
-					class={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${
+					class={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-3xs font-semibold ${
 						page.url.pathname === item.href ? 'text-guru-300' : 'text-slate-500'
 					}`}
 				>

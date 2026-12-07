@@ -73,10 +73,10 @@
 						<span class="chip bg-guru-600/20 text-guru-400">{c.goal}</span>
 					</div>
 					<div class="mt-3 flex flex-wrap gap-1.5">
-						{#each c.platforms as p}<span class="chip bg-ink-700 text-[10px] text-slate-300"><PlatformBadge platform={p} size="sm" /> {p}</span>{/each}
+						{#each c.platforms as p}<span class="chip bg-ink-700 text-3xs text-slate-300"><PlatformBadge platform={p} size="sm" /> {p}</span>{/each}
 					</div>
 					<div class="mt-3">
-						<div class="mb-1 flex justify-between text-[10px] text-slate-500">
+						<div class="mb-1 flex justify-between text-3xs text-slate-500">
 							<span>campaign window</span>
 							<span>{Math.round(progress(c))}%</span>
 						</div>

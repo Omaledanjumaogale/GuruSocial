@@ -9,11 +9,12 @@
 
 	let { id, inscription, description, href, theme }: Props = $props();
 
-	const palette = {
+	const PALETTES = {
 		indigo: { from: '#0284c7', to: '#0ea5e9', text: '#bae6fd' },
 		mint: { from: '#0f766e', to: '#22c55e', text: '#a7f3d0' },
 		amber: { from: '#b45309', to: '#f59e0b', text: '#fde68a' }
-	}[theme];
+	};
+	const palette = $derived(PALETTES[theme]);
 </script>
 
 <a

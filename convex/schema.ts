@@ -48,7 +48,7 @@ export default defineSchema({
 		ownerId: s.id('users'),
 		plan: s.string(),
 		createdAt: s.number()
-	}),
+	}).index('by_owner', ['ownerId']),
 
 	members: defineTable({
 		workspaceId: s.id('workspaces'),

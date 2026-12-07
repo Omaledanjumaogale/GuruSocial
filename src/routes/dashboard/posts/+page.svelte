@@ -84,9 +84,9 @@
 								{#each p.platforms as plat}<PlatformBadge platform={plat} size="sm" />{/each}
 								<StatusPill status={p.status} />
 								{#if p.generatedBy && p.generatedBy !== 'manual'}
-									<span class="chip bg-guru-600/15 text-[10px] text-guru-400">✦ {p.generatedBy}</span>
+									<span class="chip bg-guru-600/15 text-3xs text-guru-400">✦ {p.generatedBy}</span>
 								{/if}
-								<span class="text-[10px] text-slate-500">
+								<span class="text-3xs text-slate-500">
 									{p.publishedAt ? 'Published ' + new Date(p.publishedAt).toLocaleString() : p.scheduledAt ? 'Scheduled ' + new Date(p.scheduledAt).toLocaleString() : 'Created ' + new Date(p.createdAt).toLocaleString()}
 								</span>
 							</div>
@@ -94,7 +94,7 @@
 							{#if p.perPlatformResults?.length}
 								<div class="mt-2 flex flex-wrap gap-1.5">
 									{#each p.perPlatformResults as r}
-										<span class={`chip text-[10px] ${r.status === 'published' ? 'bg-mint-500/15 text-mint-400' : r.status === 'delete_requested' ? 'bg-slate-600/20 text-slate-400' : 'bg-amber-500/15 text-amber-300'}`}>
+										<span class={`chip text-3xs ${r.status === 'published' ? 'bg-mint-500/15 text-mint-400' : r.status === 'delete_requested' ? 'bg-slate-600/20 text-slate-400' : 'bg-amber-500/15 text-amber-300'}`}>
 											{r.platform}: {r.status}
 										</span>
 									{/each}

@@ -148,7 +148,7 @@
 						>
 							<div class="flex items-center justify-between gap-2">
 								<span class="truncate text-sm font-semibold text-white">{c.subject}</span>
-								{#if c.unread > 0}<span class="chip bg-guru-600 text-[10px] text-white">{c.unread}</span>{/if}
+								{#if c.unread > 0}<span class="chip bg-guru-600 text-3xs text-white">{c.unread}</span>{/if}
 							</div>
 							<p class="mt-0.5 truncate text-xs text-slate-500">{c.lastMessage || 'No messages yet'}</p>
 							<p class="mt-1 text-2xs text-slate-600">{c.peerName} · {time(c.updatedAt)}</p>

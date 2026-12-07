@@ -83,7 +83,7 @@
 							<span class="h-2 w-2 rounded-full" style={`background:${s.color}`}></span>
 							{s.label}
 						</span>
-						<span class="text-[10px] text-slate-500">{contacts.filter((c) => c.stage === s.key).length}</span>
+						<span class="text-3xs text-slate-500">{contacts.filter((c) => c.stage === s.key).length}</span>
 					</div>
 					<div class="space-y-2">
 						{#each contacts.filter((c) => c.stage === s.key) as c}
@@ -92,12 +92,12 @@
 									<PlatformBadge platform={c.platform} size="sm" />
 									<p class="text-xs font-bold text-white">{c.name}</p>
 								</div>
-								<p class="mt-1 text-[10px] text-slate-500">{c.handle}</p>
+								<p class="mt-1 text-3xs text-slate-500">{c.handle}</p>
 								{#if c.value > 0}<p class="mt-1 text-xs font-bold text-mint-400">${c.value.toLocaleString()}</p>{/if}
-								{#if c.notes}<p class="mt-1 line-clamp-2 text-[10px] text-slate-400">{c.notes}</p>{/if}
+								{#if c.notes}<p class="mt-1 line-clamp-2 text-3xs text-slate-400">{c.notes}</p>{/if}
 								<div class="mt-2 flex flex-wrap gap-1">
 									{#each STAGES.filter((x) => x.key !== c.stage).slice(0, 3) as t}
-										<button class="chip bg-ink-700 px-1.5 py-0.5 text-[9px] text-slate-400 hover:bg-ink-600" onclick={() => move(c, t.key)}>→ {t.label}</button>
+										<button class="chip bg-ink-700 px-1.5 py-0.5 text-3xs text-slate-400 hover:bg-ink-600" onclick={() => move(c, t.key)}>→ {t.label}</button>
 									{/each}
 								</div>
 							</div>

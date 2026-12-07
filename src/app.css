@@ -45,9 +45,13 @@
 	--color-rose-500: #f43f5e;
 	--color-rose-600: #e11d48;
 
-	/* Type scale — 15px UI base, fluid display sizes */
-	--text-2xs: 0.6875rem;
-	--text-xs: 0.75rem;
+	/* Type scale — 15px UI base, fluid display sizes.
+	   Two steps sit below text-xs for dense chrome (badges, chips, table
+	   captions); nothing in the app uses an arbitrary pixel size. The steps
+	   must stay strictly increasing. */
+	--text-3xs: 0.6875rem; /* 11px — micro labels, counters */
+	--text-2xs: 0.75rem; /* 12px — secondary metadata */
+	--text-xs: 0.8125rem; /* 13px — UI chrome, table cells */
 	--text-sm: 0.875rem;
 	--text-base: 1rem;
 	--text-lg: 1.125rem;

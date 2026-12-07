@@ -18,7 +18,7 @@
 	};
 	let { platform, size = 'md' } = $props();
 	const meta = $derived(PLATFORM_META[platform] ?? { name: platform, color: '#6366f1', glyph: '·' });
-	const dims = $derived(size === 'sm' ? 'h-5 w-5 text-[9px]' : size === 'lg' ? 'h-9 w-9 text-sm' : 'h-7 w-7 text-[11px]');
+	const dims = $derived(size === 'sm' ? 'h-5 w-5 text-3xs' : size === 'lg' ? 'h-9 w-9 text-sm' : 'h-7 w-7 text-2xs');
 </script>
 
 <span

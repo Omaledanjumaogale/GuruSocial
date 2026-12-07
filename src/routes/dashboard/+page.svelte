@@ -30,14 +30,9 @@
 				data.posts.list(token, { status: 'pending_approval' }),
 				data.profiles.list(token)
 			]);
-			if (!profiles.length) {
-				await data.auth.seedWorkspace(t);
-				profiles = await data.profiles.list(token);
-				[overview, audience, topPosts, inboxUnread, needsApproval] = await Promise.all([
-					data.analytics.overview(token, 30), data.analytics.audience(token), data.analytics.topPosts(token, 'impressions', 5),
-					data.inbox.list(token, { status: 'unread' }), data.posts.list(token, { status: 'pending_approval' })
-				]);
-			}
+			// Ensure the workspace row and default posting cadence exist. This creates
+			// configuration only — a channel appears here once it is genuinely connected.
+			await data.auth.initWorkspace(t);
 		} catch (e: any) {
 			toast(e.message, 'error');
 		} finally {
@@ -66,7 +61,7 @@
 	>
 		<a href="/dashboard/composer" class="btn btn-primary btn-sm">✦ New post</a>
 		<a href="/dashboard/inbox" class="btn btn-ghost btn-sm">
-			✉ Inbox{#if inboxUnread.length > 0}<span class="ml-1 rounded-full bg-guru-600 px-1.5 text-[10px] text-white">{inboxUnread.length}</span>{/if}
+			✉ Inbox{#if inboxUnread.length > 0}<span class="ml-1 rounded-full bg-guru-600 px-1.5 text-3xs text-white">{inboxUnread.length}</span>{/if}
 		</a>
 	</PageHeader>
 
@@ -130,7 +125,7 @@
 						<div class="flex items-center gap-2">
 							<PlatformBadge platform={i.platform} size="sm" />
 							<span class="text-xs font-semibold text-white">{i.fromUser}</span>
-							<span class="chip bg-ink-700 text-[10px] text-slate-400">{i.type}</span>
+							<span class="chip bg-ink-700 text-3xs text-slate-400">{i.type}</span>
 						</div>
 						<p class="mt-1 line-clamp-2 text-xs text-slate-400">{i.message}</p>
 					</a>
@@ -146,7 +141,7 @@
 					{/each}
 				</div>
 				<a href="/dashboard/channels" class="btn btn-ghost mt-4 w-full">Manage channels</a>
-				<p class="mt-3 text-[10px] leading-relaxed text-slate-600">{PLATFORM_SPECS.length} platforms supported in total — Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Telegram, WhatsApp, Google Business, Zalo, Slack, Discord.</p>
+				<p class="mt-3 text-3xs leading-relaxed text-slate-600">{PLATFORM_SPECS.length} platforms supported in total — Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Threads, Bluesky, Pinterest, Telegram, WhatsApp, Google Business, Zalo, Slack, Discord.</p>
 			</div>
 		</div>
 	{/if}

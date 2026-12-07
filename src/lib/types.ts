@@ -262,7 +262,7 @@ export interface DataProvider {
 		me(token: string): Promise<User>;
 		updateProfile(token: string, patch: Partial<{ name: string; brandVoice: string; bestTimeSuggestions: boolean; weeklyReportEmail: boolean }>): Promise<void>;
 		changePassword(token: string, current: string, next: string): Promise<void>;
-		seedWorkspace(token: string): Promise<void>;
+		initWorkspace(token: string): Promise<void>;
 	};
 	profiles: {
 		list(token: string): Promise<Profile[]>;
@@ -364,6 +364,10 @@ export interface DataProvider {
 		start(token: string, subject: string, body: string): Promise<{ conversationId: string }>;
 		unreadCount(token: string): Promise<number>;
 		markRead(token: string, conversationId: string): Promise<void>;
+	};
+	workforce: {
+		/** Hand an instruction to a GuruBot agent and return its answer. */
+		delegate(token: string, agentId: string, message: string, conversationId: string): Promise<{ reply: string; simulated: boolean }>;
 	};
 	notifications: {
 		list(token: string, limit?: number): Promise<NotificationRow[]>;

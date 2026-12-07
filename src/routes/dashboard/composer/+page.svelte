@@ -317,7 +317,7 @@
 							<PlatformBadge platform={d.platform} />
 							<span class="text-sm font-bold text-white">{spec?.name}</span>
 							{#if (spec?.tone === 'concise')}
-								<span class="chip bg-ink-700 text-[10px] text-slate-400">tight limit</span>
+								<span class="chip bg-ink-700 text-3xs text-slate-400">tight limit</span>
 							{/if}
 						</div>
 						<button class="btn btn-ghost px-2.5 py-1 text-xs" onclick={() => regenerate(d.platform)}>↻ Regenerate</button>
@@ -328,7 +328,7 @@
 							<PlatformBadge platform={d.platform} size="lg" />
 							<div>
 								<p class="text-sm font-bold text-white">{$session.user?.name}</p>
-								<p class="text-[10px] text-slate-500">Preview · {spec?.name}</p>
+								<p class="text-3xs text-slate-500">Preview · {spec?.name}</p>
 							</div>
 						</div>
 						<textarea class="mt-3 w-full resize-y rounded-lg bg-transparent text-sm leading-relaxed text-slate-200 outline-none" value={edited[d.platform] ?? d.content} oninput={(e) => (edited[d.platform] = e.currentTarget.value)} rows="6"></textarea>

@@ -86,7 +86,7 @@
 								{#if profile}
 									<StatusPill status={profile.status} />
 								{:else}
-									<p class="text-[10px] uppercase tracking-widest text-slate-600">not connected</p>
+									<p class="text-3xs uppercase tracking-widest text-slate-600">not connected</p>
 								{/if}
 							</div>
 						</div>
@@ -94,7 +94,7 @@
 					<p class="mt-2.5 text-xs leading-relaxed text-slate-500">{c.blurb}</p>
 					<div class="mt-3 flex items-center justify-between gap-2">
 						{#if profile}
-							<span class="text-[10px] text-slate-600">@{profile.handle.replace('@', '')}</span>
+							<span class="text-3xs text-slate-600">@{profile.handle.replace('@', '')}</span>
 							<button class="btn btn-danger px-2.5 py-1 text-xs" onclick={() => disconnect(profile)}>Disconnect</button>
 						{:else}
 							<span></span>

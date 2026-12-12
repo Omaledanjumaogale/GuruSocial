@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit({ preprocess: vitePreprocess(), // Absolute asset URLs: deep routes must load /_app/... from the site root.
+	plugins: [tailwindcss(), sveltekit({ adapter: adapter({ fallback: 'index.html' }), preprocess: vitePreprocess(), alias: { $lib: './src/lib' }, // Absolute asset URLs: deep routes must load /_app/... from the site root.
 		paths: { relative: false } })],
 	ssr: {
 		noExternal: ['convex']

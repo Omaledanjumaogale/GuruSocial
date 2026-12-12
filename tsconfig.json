@@ -10,7 +10,15 @@
     "sourceMap": true,
     "strict": true,
     "moduleResolution": "bundler",
-    "target": "ES2022"
+    "target": "ES2022",
+    "paths": {
+      "$lib": [
+        "./src/lib"
+      ],
+      "$lib/*": [
+        "./src/lib/*"
+      ]
+    }
   },
   "include": [
     ".svelte-kit/ambient.d.ts",

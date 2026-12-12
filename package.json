@@ -8,7 +8,7 @@
     "dev": "vite dev",
     "build": "vite build && node scripts/postbuild-static-shells.mjs",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "typecheck:convex": "tsc --noEmit -p convex",
     "convex:dev": "convex dev --local",
     "convex:deploy": "convex deploy",

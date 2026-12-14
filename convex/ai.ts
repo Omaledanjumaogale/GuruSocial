@@ -33,30 +33,54 @@ export interface Draft {
 	charLimit: number;
 }
 
-/** Calls the OpenAI-compatible Agnes AI hub with the server-side key. */
+/**
+ * Free-first chat: OpenCode Zen free models ($0) ahead of the Agnes AI hub.
+ * Both speak the OpenAI-compatible dialect; keys stay server-side.
+ */
 async function agnesChat(prompt: string): Promise<string> {
-	const key = requireNodeEnv('AGNES_AI_KEY');
-	const baseUrl = (process.env.AGNES_BASE_URL ?? 'https://apihub.agnes-ai.com/v1').replace(/\/$/, '');
-	const model = process.env.AGNES_MODEL ?? 'agnes-3.0-flash';
-	const res = await fetch(`${baseUrl}/chat/completions`, {
-		method: 'POST',
-		headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-		body: JSON.stringify({
-			model,
-			messages: [
-				{ role: 'system', content: 'You are GuruSocial\'s senior social media copywriter. Output only valid JSON.' },
-				{ role: 'user', content: prompt }
-			],
-			temperature: 0.8,
-			max_tokens: 1600
-		})
-	});
-	if (!res.ok) {
-		const text = await res.text();
-		throw new Error(`Agnes AI error ${res.status}: ${text.slice(0, 200)}`);
+	const attempts: { provider: string; key: string; baseUrl: string; model: string }[] = [];
+	if (process.env.OPENCODE_API_KEY) {
+		const zenBase = (process.env.OPENCODE_ZEN_BASE_URL ?? 'https://opencode.ai/zen/v1').replace(/\/$/, '');
+		for (const zenModel of (process.env.OPENCODE_ZEN_MODEL ?? 'deepseek-v4-flash-free,mimo-v2.5-free').split(',')) {
+			attempts.push({ provider: 'opencode-zen', key: process.env.OPENCODE_API_KEY, baseUrl: zenBase, model: zenModel.trim() });
+		}
 	}
-	const data = await res.json();
-	return data.choices?.[0]?.message?.content ?? '';
+	attempts.push({
+		provider: 'agnes',
+		key: requireNodeEnv('AGNES_AI_KEY'),
+		baseUrl: (process.env.AGNES_BASE_URL ?? 'https://apihub.agnes-ai.com/v1').replace(/\/$/, ''),
+		model: process.env.AGNES_MODEL ?? 'agnes-3.0-flash'
+	});
+	let lastError = 'All AI providers failed';
+	for (const attempt of attempts) {
+		try {
+			const res = await fetch(`${attempt.baseUrl}/chat/completions`, {
+				method: 'POST',
+				headers: { authorization: `Bearer ${attempt.key}`, 'content-type': 'application/json' },
+				body: JSON.stringify({
+					model: attempt.model,
+					messages: [
+						{ role: 'system', content: 'You are GuruSocial's senior social media copywriter. Output only valid JSON.' },
+						{ role: 'user', content: prompt }
+					],
+					temperature: 0.8,
+					max_tokens: 1600
+				})
+			});
+			if (!res.ok) {
+				const text = await res.text();
+				lastError = `${attempt.provider} error ${res.status}: ${text.slice(0, 200)}`;
+				continue;
+			}
+			const data = await res.json();
+			const content = data.choices?.[0]?.message?.content ?? '';
+			if (content) return content;
+			lastError = `${attempt.provider} returned an empty completion`;
+		} catch (error) {
+			lastError = error instanceof Error ? error.message : 'AI request failed';
+		}
+	}
+	throw new Error(lastError);
 }
 
 function normalizeDrafts(raw: string, platforms: string[]): Draft[] {

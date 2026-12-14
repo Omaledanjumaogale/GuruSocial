@@ -45,12 +45,16 @@ async function agnesChat(prompt: string): Promise<string> {
 			attempts.push({ provider: 'opencode-zen', key: process.env.OPENCODE_API_KEY, baseUrl: zenBase, model: zenModel.trim() });
 		}
 	}
-	attempts.push({
-		provider: 'agnes',
-		key: requireNodeEnv('AGNES_AI_KEY'),
-		baseUrl: (process.env.AGNES_BASE_URL ?? 'https://apihub.agnes-ai.com/v1').replace(/\/$/, ''),
-		model: process.env.AGNES_MODEL ?? 'agnes-3.0-flash'
-	});
+	const agnesKey = process.env.AGNES_AI_KEY;
+	if (agnesKey) {
+		attempts.push({
+			provider: 'agnes',
+			key: agnesKey,
+			baseUrl: (process.env.AGNES_BASE_URL ?? 'https://apihub.agnes-ai.com/v1').replace(/\/$/, ''),
+			model: process.env.AGNES_MODEL ?? 'agnes-3.0-flash'
+		});
+	}
+	if (!attempts.length) requireNodeEnv('AGNES_AI_KEY'); // throws the standard missing-key error
 	let lastError = 'All AI providers failed';
 	for (const attempt of attempts) {
 		try {
